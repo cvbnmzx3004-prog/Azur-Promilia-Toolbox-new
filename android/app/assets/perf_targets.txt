@@ -1,0 +1,11 @@
+# 服务器 资源版本 目标文件(相对 .res，写 - 表示靠扫描定位) 体积(0=未知) CRC32(0=未知)
+# 这张表只是「加速 + 自检」用的提示，不是许可名单：
+#   未登记的版本照样能解锁 / 还原，工具会按 optionData_total 结构扫描定位，
+#   登记过的路径优先命中、命中更快；体积/CRC 对不上时自动转结构扫描。
+# 注意：B服与官服版本号一致、资源文件逐字节相同，两行必须一起更新
+cn	3325092	raw_streaming_package/BundleFiles/pmymgpo3dfnnidiucucv4w.r	28954003	9f45ca74
+bili	3325092	raw_streaming_package/BundleFiles/pmymgpo3dfnnidiucucv4w.r	28954003	9f45ca74
+cn	35102511	raw_streaming_package/BundleFiles/t5r6ehgmjlmumg5qgxvyg.r	29621062	d3c732f9
+bili	35102511	raw_streaming_package/BundleFiles/t5r6ehgmjlmumg5qgxvyg.r	29621062	d3c732f9
+tw	3332299	-	0	0
+jp	3330234	-	0	0

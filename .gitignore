@@ -1,0 +1,35 @@
+# ---- 构建产物 ----
+android/out/
+android/work/
+.selftest-out/                 # tools/selftest 在 Temp 不可用时的输出目录
+# 由 src/main/java/azptool 自动同步（构建时生成，不入库）
+android/app/java/azptool/
+build/
+tools/deps/                    # 由 tools/fetch-deps.ps1 下载
+tools/r8/                      # Google R8 构建工具（fetch-deps.ps1 下载）
+
+# ---- 不要上传的二进制 / 安装包 ----
+*.apk
+*.aab
+*.dex
+*.jar
+*.aar
+*.so
+*.keystore
+keystore/
+# 签名文件（本地固定证书，绝不入库）
+*.jks
+*.log
+
+# ---- 本地环境 ----
+local.properties
+.idea/
+*.iml
+.vscode/
+
+# ---- 系统 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+# 发布用文件（只在本地，上传 Release 时手动选择）
+release_assets/

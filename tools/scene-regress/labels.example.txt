@@ -1,0 +1,19 @@
+# 文件名<TAB>界面 id（entry 委托主界面 / form 编队 / result 结算 / battle 战斗 / other 其他）
+00 委托主界面-地区委托.jpg	entry
+10 委托主界面-星协集会.jpg	entry
+05日常委托进入关卡的编队界面.jpg	form
+11危机讨伐进入关卡的编队界面.jpg	form
+04往厄残影通关后领取奖励消耗体力界面.jpg	result
+05日常关卡通过后领取奖励消耗体力界面.jpg	result
+11危机讨伐通关后领取奖励消耗体力界面.jpg	result
+01主线委托界面Chp.1.jpg	other
+02主线委托界面Chp.2.jpg	other
+03主线委托界面Chp.3.jpg	other
+04往厄残影界面.jpg	other
+05日常委托界面-基础材料.jpg	other
+06日常委托界面-首领挑战.jpg	other
+07日常委托界面-武备获取.jpg	other
+11危机讨伐界面.jpg	other
+体力-原初之流.jpg	other
+异辉晶钥石.jpg	other
+晶钥石.jpg	other
