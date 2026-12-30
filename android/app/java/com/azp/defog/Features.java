@@ -32,6 +32,14 @@ public final class Features {
                 .needsShell()
                 .to(ServerListActivity.class).build());
 
+        register(Feature.of("loc", "简中化 · 汉化")
+                .icon("chat")
+                .desc("台服繁体转简体 · 日服汉化，可一键还原")
+                .tags("离线", "台 · 日")
+                .badge("新")
+                .needsShell()
+                .to(com.azp.defog.localize.LocalizeActivity.class).build());
+
         register(Feature.of("perf", "改帧率、画质解锁")
                 .icon("bolt")
                 .desc("解锁被隐藏的画质选项 · 向系统请求帧率")

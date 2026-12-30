@@ -33,3 +33,11 @@ desktop.ini
 .DS_Store
 # 发布用文件（只在本地，上传 Release 时手动选择）
 release_assets/
+
+# 游戏文本数据，不入库
+android/app/assets/loc_jp_pool_ops.bin
+android/app/assets/loc_jp_ui_seg.bin
+android/app/assets/loc_jp_patch_meta.txt
+android/app/assets/loc_patch_meta_tw.txt
+android/app/assets/loc_preset_cn.tsv
+native/loc/target/

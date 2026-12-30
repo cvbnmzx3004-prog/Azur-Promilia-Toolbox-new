@@ -10,6 +10,7 @@
 -keep,allowoptimization class com.azp.defog.ServerActivity { <init>(); }
 -keep,allowoptimization class com.azp.defog.stamina.StaminaActivity { <init>(); }
 -keep,allowoptimization class com.azp.defog.overlay.HudActivity { <init>(); }
+-keep,allowoptimization class com.azp.defog.localize.LocalizeActivity { <init>(); }
 -keep,allowoptimization class com.azp.defog.NoticeActivity { <init>(); }
 -keep,allowoptimization class com.azp.defog.LogActivity { <init>(); }
 -keep,allowoptimization class com.azp.defog.AboutActivity { <init>(); }

@@ -21,6 +21,8 @@ SPDX-License-Identifier: GPL-3.0-only
 
 使用者自行放进 `android/app/assets/art/` 的图片（见 [docs/素材与授权.md](docs/素材与授权.md)）同样**不属于** GPL 授权范围。
 
+`android/app/assets/loc_jp_*`、`android/app/assets/loc_patch_meta_tw.txt` 与 `loc_preset_cn.tsv` 是游戏文本的译文数据，版权归游戏权利人，**不属于** GPL 授权范围，也不应提交到公开仓库（已写入 `.gitignore`）。`native/loc/opencc/` 的简繁词典来自 OpenCC（Apache-2.0），许可文本见该目录。
+
 ## 2. 版本边界
 
 - **1.2.0011 及更早版本**采用 MIT 许可，原文见 [licensing/MIT-legacy.txt](licensing/MIT-legacy.txt)；已经按 MIT 拿到这些版本的人，仍可按 MIT 使用其手中的那些副本；

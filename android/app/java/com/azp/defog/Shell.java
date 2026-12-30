@@ -180,6 +180,34 @@ public final class Shell {
         return out;
     }
 
+    /** 逐行回调的输出接收器 */
+    public interface Line { void line(String s); }
+
+    /** 长任务用：stdout/stderr 合并后逐行回传，返回退出码。在后台线程调用。 */
+    public static int execLines(String cmd, Line cb) throws Exception {
+        String full = "(" + cmd + ") 2>&1";
+        if (mode == Mode.SHIZUKU) {
+            requireAlive();
+            moe.shizuku.server.IRemoteProcess rp = shizuku().newProcess(new String[]{"sh", "-c", full}, null, null);
+            ParcelFileDescriptor pfd = rp.getInputStream();
+            try { pump(new FileInputStream(pfd.getFileDescriptor()), cb); }
+            finally { pfd.close(); }
+            return rp.waitFor();
+        }
+        Process p = (mode == Mode.ROOT)
+                ? Runtime.getRuntime().exec(new String[]{"su", "-c", full})
+                : Runtime.getRuntime().exec(new String[]{"sh", "-c", full});
+        pump(p.getInputStream(), cb);
+        return p.waitFor();
+    }
+
+    private static void pump(InputStream in, Line cb) throws IOException {
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(in, "UTF-8"))) {
+            String s;
+            while ((s = r.readLine()) != null) cb.line(s);
+        }
+    }
+
     private static String execRaw(String cmd) throws Exception {
         if (mode == Mode.SHIZUKU) {
             requireAlive();

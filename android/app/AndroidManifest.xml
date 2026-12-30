@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.azp.defog"
-    android:versionCode="130029"
-    android:versionName="1.3.0029">
+    android:versionCode="140004"
+    android:versionName="1.4.0004">
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
@@ -23,6 +23,8 @@
 
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.jimi.azurpromilia" />
+        <package android:name="com.Yostar.AzurpromiliaJP" />
     </queries>
 
     <application
@@ -82,6 +84,12 @@
             android:name=".overlay.HudActivity"
             android:exported="false"
             android:label="游戏内浮窗" />
+
+        <activity
+            android:name=".localize.LocalizeActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:label="简中化 · 汉化" />
 
         <activity
             android:name=".NoticeActivity"
