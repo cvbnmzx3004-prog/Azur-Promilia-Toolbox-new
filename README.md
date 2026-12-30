@@ -23,14 +23,24 @@
 | **游戏内浮窗 / 地图定位** | 全地图动态导入（正式服 / 先遣服）、小地图连续跟踪、全屏地图、联网星图 / 本地底图切换、迷雾、当天特殊奇波标记、大地图校准、互动地图同步 | 本地底图离线；联网星图和互动地图需要联网 |
 | **互动地图** | 内嵌 [星原档案室互动地图](https://promilia.wiki/interactive-map/index.html)，支持在线星图同步、本地底图同步、关闭同步 | 需要联网 |
 
+### 简中化 · 汉化
+
+支持安卓台服与安卓日服，只替换文字，不改图片、字体、音频：
+
+- **台服 · 简中化**：把台服繁体中文转成简体。有国服官方译文时优先采用，没有官方译文时用本地繁简转换兜底，不需要国服文件也能用。
+- **日服 · 汉化**：把日服日文文本转成简体中文。内置旧版译文打底，并可导入星原探测器生成的国服官方译文预设；没有译文的句子保留日文。
+- 按资源内容、剧情表名与行号匹配，不依赖固定文件名；游戏更新后仍可沿用旧译文，重新点一次应用即可。
+- 写入前自动备份，目标文件长度与整包 CRC32 保持不变，页面内可随时「还原原文」。
+- **最新国服译文预设下载**：[夸克网盘](https://pan.quark.cn/s/e2306010bf2a)。页面里的「最新预设文件下载（夸克网盘）」按钮也会打开这个链接；下载 `preset_cn.tsv` 后回到页面点「导入预设 preset_cn.tsv」。
+
 ### 支持的游戏服务器
 
-| 服务器 | 包名 | 反虚化 | 改帧率、画质解锁 |
-|---|---|:--:|:--:|
-| 安卓国服 | `com.manjuu.promilia` | 支持 | 支持 |
-| 安卓 B 服 | `com.manjuu.promilia.bilibili` | 支持 | 支持 |
-| 安卓台服 | `com.jimi.azurpromilia` | 支持 | 支持 |
-| 安卓日服 | `com.Yostar.AzurpromiliaJP` | 支持 | 待适配 |
+| 服务器 | 包名 | 反虚化 | 改帧率、画质解锁 | 简中化 · 汉化 |
+|---|---|:--:|:--:|:--:|
+| 安卓国服 | `com.manjuu.promilia` | 支持 | 支持 | — |
+| 安卓 B 服 | `com.manjuu.promilia.bilibili` | 支持 | 支持 | — |
+| 安卓台服 | `com.jimi.azurpromilia` | 支持 | 支持 | 支持（简中化） |
+| 安卓日服 | `com.Yostar.AzurpromiliaJP` | 支持 | 待适配 | 支持（汉化） |
 
 ## 下载与安装
 
@@ -88,8 +98,11 @@
 ### 6. 简中化 · 汉化
 
 1. 首页打开「简中化 · 汉化」，选择「台服 · 简中化」或「日服 · 汉化」。
-2. 没有国服预设也可以使用：台服用本地繁简转换，日服先用内置旧译文。页面里的「最新预设文件下载（夸克网盘）」可直接打开 <https://pan.quark.cn/s/e2306010bf2a> 获取最新国服预设；拿到 `preset_cn.tsv` 后点「导入预设」，或发版前改名为 `loc_preset_cn.tsv` 放进 `android/app/assets/` 内置到 APK。
-3. 点「一键简中化 / 一键汉化」，工具会先备份游戏资源，并保持文件长度与 CRC32；需要回退时点「还原原文」。
+2. 需要更新国服官方译文预设时，点页面里的「最新预设文件下载（夸克网盘）」，或直接打开 <https://pan.quark.cn/s/e2306010bf2a>；下载 `preset_cn.tsv`。
+3. 回到页面点「导入预设 preset_cn.tsv」，选择刚下载的文件；导入成功后会显示行数，预设保存在 `/sdcard/Download/AzurPromiliaLoc/preset_cn.tsv`。
+4. 没有国服预设也可以使用：台服用本地繁简转换，日服先用内置旧译文。发版时也可以把 `preset_cn.tsv` 改名为 `loc_preset_cn.tsv` 放进 `android/app/assets/` 内置到 APK。
+5. 点「一键简中化 / 一键汉化」，工具会先关闭游戏、备份原文件并保持文件长度与 CRC32；需要回退时点「还原原文」。
+6. 「补全长句（实验）」默认关闭；它会在简体文本比原文长时挪动相邻文字腾空间，开启前请先确认声音、剧情和活动页正常。
 
 ### 7. 出问题与还原
 
@@ -105,6 +118,9 @@
 /sdcard/反虚化备份/地图/                    星图导入收件目录与工作目录
 /sdcard/反虚化备份/帧/                      体力识别取帧记录
 /sdcard/反虚化备份/运行日志.txt             运行日志
+/sdcard/Download/AzurPromiliaLoc/           简中化/汉化备份、导入的 preset_cn.tsv、未翻译清单
+/sdcard/Download/AzurPromiliaLoc/backup_tw/ 台服原版备份与状态
+/sdcard/Download/AzurPromiliaLoc/backup_jp/ 日服原版备份与状态
 ```
 
 ## 特点与隐私
@@ -113,7 +129,7 @@
 - 保留文件长度与整包 CRC32，使用游戏自带的校验机制；
 - 改写前自动备份官方原版，支持一键还原；
 - 反虚化、改帧率与画质解锁、体力助手、本地底图与迷雾可离线使用；
-- 只有互动地图、联网星图（加载 promilia.wiki 网页）和检查更新会访问网络；
+- 工具自身只在互动地图、联网星图（加载 promilia.wiki 网页）和检查更新时访问网络；简中化页面的「最新预设文件下载（夸克网盘）」按钮会跳转到系统浏览器或夸克网盘 App；
 - 不读取、不上传账号或设备信息，不包含统计或广告 SDK；
 - 日志、备份、地图和迷雾存档只保存在自己的手机上。
 
@@ -125,6 +141,7 @@
 - **深度扫描**：遍历 `.r` 容器逐个解析，把命中的文件写入本地清单；
 - **画质解锁**：遍历候选表格，按 MMap 表格结构与 optionData 索引识别目标文件；
 - **1.2.0006 起**：体检/打补丁使用「内置表 + 深度扫描预设 + 已知文件名」的跨版本并集，还原画质配置使用多级路径与结构定位。
+- **简中化 · 汉化**：按资源文本内容与预设的剧情表名/行号匹配，不绑定固定资源文件名；国服预设可随游戏更新替换，旧译文可继续沿用。
 
 ## 更新机制
 
@@ -137,7 +154,10 @@
 ```text
 src/main/java/azptool/          纯 Java 资源引擎（UnityFS、LZ4、MMap 表格、虚化字段）
 android/app/java/com/azp/defog/ 安卓端界面、Shizuku/root 权限、浮窗、地图识别与体力助手
+android/app/java/com/azp/defog/localize/ 简中化/汉化页面与执行层
 android/app/assets/webmap.js    注入 promilia.wiki 互动地图的脚本
+android/app/assets/loc_azp_loc  本地化引擎预编译程序（ARM64 静态）
+native/loc/                     Rust 本地化引擎与 OpenCC 简繁词典
 android/build.ps1               无 Gradle 构建脚本（aapt2 → javac → R8 → zipalign → apksigner）
 android/proguard-rules.pro      R8 保留规则（Manifest 组件与 Shizuku 反射/AIDL）
 tools/fetch-deps.ps1            下载构建用 Shizuku AAR、AndroidX Annotation 与 R8
@@ -165,7 +185,7 @@ $env:AZP_JDK = 'C:\Program Files\Java\jdk-21'
 pwsh -NoProfile -ExecutionPolicy Bypass -File android/build.ps1
 ```
 
-构建产物按 `蓝色星原安卓工具-<版本号>.apk` 命名，当前版本为 `蓝色星原安卓工具-1.3.0029.apk`。
+构建产物按 `蓝色星原安卓工具-<版本号>.apk` 命名，当前版本为 `蓝色星原安卓工具-1.4.0004.apk`。
 
 Release 构建使用 Google R8 9.5.26 做代码混淆、优化并生成 DEX；每次构建的 `android/out/mapping.txt` 只用于崩溃反查，不随 APK 发布。
 
